@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>العلوم – الصف الثامن – الجزء الثاني | الكتاب التفاعلي</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -1808,15 +1809,22 @@ $('done').onclick=()=>inking(false);
 
 /* ---------- read aloud ---------- */
 let talking=false,run=0;const tts=window.speechSynthesis;
-function stopTalk(){run++;talking=false;tts?.cancel();$('say').classList.remove('on');$('player').hidden=true}
+function stopTalk(){run++;talking=false;tts?.cancel();player.pause();$('say').classList.remove('on');$('player').hidden=true}
 document.body.insertAdjacentHTML('beforeend',`<div class="float" id="player" hidden><button class="b" id="stop">إيقاف القراءة</button><label>السرعة <select id="rate"><option value=".7">بطيئة</option><option value=".95" selected>عادية</option><option value="1.2">سريعة</option></select></label><label><input type="checkbox" id="auto"> تابع للصفحة التالية</label></div>`);
-function speak(){if(!tts)return toast('المتصفح لا يدعم القراءة الصوتية');
- const vs=tts.getVoices(),voice=vs.find(v=>v.lang.startsWith('ar'));if(vs.length&&!voice)return toast('لا يوجد صوت عربي على هذا الجهاز؛ أضفه من إعدادات اللغة');
- const[r,l]=sides(cur),text=(mode==='spread'?[r,l]:[cur]).filter(i=>i!==null).map(i=>PAGES[i].text).join('\n'),parts=text.match(/[^.؟!\n]{1,180}[.؟!]?/g)?.filter(t=>t.trim())||[];
+const player=new Audio();tts?.getVoices();
+const netUrl=t=>'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q='+encodeURIComponent(t);
+function speak(){
+ const vs=tts?.getVoices()||[],voice=vs.find(v=>v.lang.replace('_','-')==='ar-BH')||vs.find(v=>v.lang.startsWith('ar'));
+ const[r,l]=sides(cur),text=(mode==='spread'?[r,l]:[cur]).filter(i=>i!==null).map(i=>PAGES[i].text).join(' . ').replace(/\s+/g,' ').trim();
+ const parts=(text.match(/[^.؟!]{1,180}(?=[\s.؟!]|$)[.؟!]?/g)||[]).filter(t=>/[\p{L}\p{N}]/u.test(t));
  if(!parts.length)return toast('لا يوجد نص للقراءة في هذه الصفحة');
- tts.cancel();const me=++run;talking=true;inking(false);$('say').classList.add('on');$('player').hidden=false;
- parts.forEach((t,n)=>{const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';if(voice)u.voice=voice;u.rate=+$('rate').value;
-  if(n===parts.length-1)u.onend=()=>{if(me!==run)return;const before=cur;if($('auto').checked){step(1);setTimeout(()=>me===run&&(cur!==before?speak():stopTalk()),900)}else stopTalk()};tts.speak(u)})}
+ tts?.cancel();player.pause();const me=++run;talking=true;inking(false);$('say').classList.add('on');$('player').hidden=false;
+ const end=()=>{if(me!==run)return;const before=cur;if($('auto').checked){step(1);setTimeout(()=>me===run&&(cur!==before?speak():stopTalk()),900)}else stopTalk()};
+ if(voice){parts.forEach((t,n)=>{const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=+$('rate').value;if(n===parts.length-1)u.onend=end;tts.speak(u)});return}
+ /* no Arabic voice installed: stream one from the internet */
+ let n=0;const fail=()=>{if(me!==run)return;stopTalk();toast('تعذّر تشغيل الصوت؛ تأكد من الإنترنت أو استخدم متصفح Microsoft Edge')};
+ const next=()=>{if(me!==run)return;if(n>=parts.length)return end();player.src=netUrl(parts[n++].trim());player.playbackRate=+$('rate').value;player.play().catch(fail)};
+ player.onended=next;player.onerror=fail;next()}
 $('stop').onclick=stopTalk;addEventListener('pagehide',()=>tts?.cancel());
 
 sep();btn('qz','list','الاختبارات',quizMenu);btn('pen','copy','القلم',()=>{stopTalk();inking(!document.body.classList.contains('inking'))});btn('say','sound','قراءة صوتية',()=>talking?stopTalk():speak());
