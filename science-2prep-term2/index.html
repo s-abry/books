@@ -2,56 +2,11 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>العلوم – الصف الثامن – الجزء الثاني | نموذج عينة</title>
-<meta name="description" content="نموذج عينة من كتاب العلوم للصف الثاني الإعدادي (الثامن) الفصل الدراسي الثاني: صفحات مطابقة للأصل مع نص قابل للبحث والنسخ.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العلوم – الصف الثامن – الجزء الثاني | الكتاب التفاعلي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --blue:#0b6fa4; --blue-dark:#084d73; --blue-light:#e8f4fa;
-    --orange:#f5821f; --orange-dark:#d96c0d;
-    --ink:#1c2b33; --muted:#5b6b73; --line:#d7e3ea;
-    --paper:#ffffff; --bg:#eef4f8; --mark:#fff176;
-    --radius:16px; --shadow:0 10px 30px rgba(8,77,115,.14);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Noto Sans Arabic",Arial,sans-serif;line-height:1.9}
-  header{background:linear-gradient(135deg,var(--blue-dark),var(--blue) 60%,#1293c7);
-    color:#fff;padding:22px 16px 18px;text-align:center;border-bottom:5px solid var(--orange)}
-  header h1{margin:0;font-size:clamp(1.5rem,4.5vw,2.4rem);font-weight:800}
-  header p{margin:4px 0 0;opacity:.92;font-size:clamp(.95rem,2.6vw,1.1rem)}
-  .badge{display:inline-block;margin-top:10px;background:var(--orange);color:#fff;
-    padding:2px 14px;border-radius:999px;font-size:.85rem;font-weight:700}
-  .toolbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);
-    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 12px}
-  .toolbar-inner{max-width:980px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
-  .segmented{display:flex;background:var(--blue-light);border:1px solid var(--line);border-radius:999px;padding:3px}
-  .segmented button{border:0;background:transparent;padding:7px 16px;border-radius:999px;cursor:pointer;
-    font:inherit;font-weight:700;color:var(--blue-dark);font-size:.95rem}
-  .segmented button.active{background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(11,111,164,.35)}
-  .btn{border:1px solid var(--line);background:#fff;color:var(--blue-dark);
-    padding:8px 16px;border-radius:999px;cursor:pointer;font:inherit;font-weight:700;font-size:.95rem}
-  .btn:hover{border-color:var(--blue)}
-  .btn:disabled{opacity:.4;cursor:not-allowed}
-  .btn.primary{background:var(--orange);border-color:var(--orange);color:#fff}
-  .btn.primary:hover{background:var(--orange-dark)}
-  .searchbox{display:flex;gap:6px;flex:1 1 260px;max-width:420px}
-  .searchbox input{flex:1;border:1px solid var(--line);border-radius:999px;padding:8px 16px;
-    font:inherit;font-size:.98rem;min-width:0;background:#fff;color:var(--ink)}
-  .searchbox input:focus{outline:2px solid var(--blue);outline-offset:1px}
-  .page-label{font-weight:800;color:var(--blue-dark);white-space:nowrap}
-  main{max-width:980px;margin:18px auto 10px;padding:0 12px}
-  .card{background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-  .card-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;
-    padding:12px 18px;border-bottom:1px solid var(--line);background:#fbfdff}
-  .card-head .title{font-weight:800;color:var(--blue-dark);font-size:1.05rem}
-  .card-head .meta{color:var(--muted);font-size:.9rem}
-  .img-wrap{overflow:auto;background:#fdfdfd;text-align:center}
-  .img-wrap img{display:block;width:100%;height:auto;margin:0 auto;cursor:zoom-in}
-  .img-wrap.zoomed img{width:170%;max-width:none;cursor:zoom-out}
-  .hint{text-align:center;color:var(--muted);font-size:.85rem;padding:6px 10px 12px}
-  article.reading{padding:26px clamp(18px,5vw,54px) 34px;font-size:1.13rem}
+article.reading{padding:26px clamp(18px,5vw,54px) 34px;font-size:1.13rem}
   article.reading h2{color:var(--blue);margin:.2em 0 .6em;font-size:1.7rem;line-height:1.5}
   article.reading h3{color:#d32f2f;margin:1.1em 0 .3em;font-size:1.25rem}
   article.reading p{margin:.55em 0;text-align:justify}
@@ -101,71 +56,90 @@
     .btn{padding:8px 12px}
     .segmented button{padding:7px 12px}
   }
+
+:root{--bg:#e7eef0;--bar:#fff;--ink:#12262e;--muted:#5b6f76;--line:#d3dfe2;--teal:#0d6674;--deep:#08353f;--amber:#f2a124}
+:root.dark{--bg:#0d181c;--bar:#14252b;--ink:#e6f0f2;--muted:#94abb2;--line:#27404a}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,sans-serif;line-height:1.7}
+[hidden]{display:none!important}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;background:var(--deep);color:#fff;padding:12px 20px;border-bottom:4px solid var(--amber)}
+.top h1{margin:0;font-size:1.35rem;font-weight:900}.top p{margin:0;opacity:.8;font-size:.9rem}
+.clock{text-align:left}.clock b{display:block;font-size:1.3rem;color:var(--amber);font-variant-numeric:tabular-nums}.clock span{font-size:.88rem}
+.bar{position:sticky;top:0;z-index:20;background:var(--bar);border-bottom:1px solid var(--line);padding:7px 10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+button,input,select{font:inherit;color:inherit}
+.b{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bar);border-radius:10px;padding:6px 10px;cursor:pointer;font-weight:700;font-size:.9rem}
+.b:hover{border-color:var(--teal)}.b.on{background:var(--teal);border-color:var(--teal);color:#fff}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+input{border:1px solid var(--line);background:var(--bar);border-radius:10px;padding:6px 12px}
+.sep{width:1px;height:26px;background:var(--line)}
+#prog{height:4px;background:var(--amber);width:0;transition:width .3s}
+#stage{min-height:calc(100vh - 210px);padding:18px 8px;overflow:auto;touch-action:pan-y pinch-zoom}
+#book{direction:ltr;display:flex;position:relative;margin:auto;perspective:2400px}
+.pg{flex:1;min-width:0;aspect-ratio:var(--r);background:#fff;box-shadow:0 14px 34px #0004;position:relative}
+.pg img,.face img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.pg.empty{visibility:hidden}
+.spread #slotL::after,.spread #slotR::after{content:"";position:absolute;top:0;bottom:0;width:7%;pointer-events:none}
+.spread #slotL::after{right:0;background:linear-gradient(to left,#0003,transparent)}
+.spread #slotR::after{left:0;background:linear-gradient(to right,#0003,transparent)}
+.leaf{position:absolute;top:0;bottom:0;transform-style:preserve-3d;z-index:5}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 24px #0005}
+.face.back{transform:rotateY(180deg)}
+#scrollView{margin:auto;display:grid;gap:14px}
+#scrollView img{width:100%;aspect-ratio:var(--r);background:#fff;box-shadow:0 6px 18px #0003;scroll-margin-top:70px}
+#readView{max-width:860px;margin:auto;background:#fff;color:#1c2b33;border-radius:14px}
+dialog{border:0;border-radius:16px;background:var(--bar);color:var(--ink);width:min(900px,94vw);max-height:84vh;padding:16px}
+dialog::backdrop{background:#000a}
+.row{display:block;width:100%;text-align:right;margin:5px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.grid button{padding:0;border:2px solid transparent;background:none;cursor:pointer}.grid img{width:100%;aspect-ratio:var(--r);background:#fff}.grid .cur{border-color:var(--amber)}
+.nav{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;padding:6px}
+footer{background:var(--deep);color:#fff;text-align:center;padding:16px;border-top:4px solid var(--amber);font-weight:700;font-size:1.15rem}
+#toast{position:fixed;bottom:20px;left:50%;translate:-50%;background:#000d;color:#fff;border-radius:10px;padding:6px 16px;z-index:60;opacity:0;pointer-events:none}
+@media(max-width:700px){.b span{display:none}.clock{text-align:right}}
+@media print{.top,.bar,.nav,#prog,footer{display:none}}
+#book:has(.leaf) .pg canvas{visibility:hidden}
+.pg canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+body.inking .pg canvas{pointer-events:auto;touch-action:none;cursor:crosshair}
+.float{position:fixed;bottom:12px;left:50%;translate:-50%;z-index:30;background:var(--bar);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px #0005;padding:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;width:max-content;max-width:96vw}
+.float input[type=color]{width:42px;height:36px;padding:2px}
+#ask{position:fixed;bottom:14px;right:14px;z-index:25;background:var(--amber);color:#12262e;border-color:var(--amber)}
+.q{border-bottom:1px solid var(--line);padding:6px 0}.q .ok{background:#1e7a38;color:#fff}.q .no{background:#b3261e;color:#fff}
 </style>
 </head>
 <body>
-
-<header>
-  <h1>العلوم</h1>
-  <p>الصف الثاني الإعدادي (الثامن) – الجزء الثاني – الفصل الدراسي الثاني</p>
-  <span class="badge">نموذج عينة للاعتماد – ٤ صفحات من الكتاب</span>
+<svg hidden>
+<symbol id="one" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1"/></symbol>
+<symbol id="two" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zm0 0v14"/></symbol>
+<symbol id="scroll" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="5"/><path d="M12 6v4"/></symbol>
+<symbol id="text" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h0M4 12h0M4 18h0"/></symbol>
+<symbol id="mark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9c1.500 1.500 1.500 4.500 0 6"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1110 4a7 7 0 0010 10z"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+</svg>
+<header class="top">
+ <div><h1>العلوم – الصف الثاني الإعدادي (الثامن)</h1><p>الجزء الثاني – الفصل الدراسي الثاني</p></div>
+ <div class="clock"><b id="time"></b><span id="date"></span></div>
 </header>
-
-<div class="toolbar">
-  <div class="toolbar-inner">
-    <div class="segmented" role="tablist" aria-label="وضع العرض">
-      <button id="modeBook" class="active" type="button">وضع الكتاب</button>
-      <button id="modeRead" type="button">وضع القراءة والنسخ</button>
-    </div>
-    <form class="searchbox" id="searchForm">
-      <input id="searchInput" type="search" placeholder="ابحث عن كلمة في صفحات العينة…" aria-label="بحث">
-      <button class="btn primary" type="submit">بحث</button>
-    </form>
-    <button class="btn" id="copyBtn" type="button">نسخ نص الصفحة</button>
-  </div>
-</div>
-
-<section id="results" aria-live="polite">
-  <div class="panel">
-    <h3 id="resultsTitle"></h3>
-    <div id="resultsList"></div>
-  </div>
-</section>
-
-<main>
-  <div class="card">
-    <div class="card-head">
-      <span class="title" id="pageTitle"></span>
-      <span class="meta" id="pageMeta"></span>
-    </div>
-    <div id="bookView">
-      <div class="img-wrap" id="imgWrap">
-        <img id="pageImg" src="" alt="">
-      </div>
-      <div class="hint">الصورة مطابقة لصفحة الكتاب الأصلية – انقر عليها للتكبير والتصغير</div>
-    </div>
-    <article class="reading" id="readView" hidden></article>
-  </div>
-
-  <div class="nav-row">
-    <button class="btn" id="prevBtn" type="button">→ السابق</button>
-    <span class="page-label" id="pageLabel"></span>
-    <form class="goto-form" id="gotoForm">
-      <label for="gotoInput">اذهب إلى صفحة</label>
-      <input id="gotoInput" type="text" inputmode="numeric" placeholder="رقم الصفحة" aria-label="رقم الصفحة المطبوع في الكتاب">
-      <button class="btn primary" type="submit">اذهب</button>
-    </form>
-    <button class="btn" id="nextBtn" type="button">التالي ←</button>
-  </div>
-  <div class="dots-nav" id="dotsNav" aria-label="التنقل بين صفحات العينة"></div>
+<nav class="bar" id="bar"></nav>
+<div id="prog"></div>
+<main id="stage">
+ <div id="book"><div class="pg" id="slotL"><img alt=""></div><div class="pg" id="slotR"><img alt=""></div></div>
+ <div id="scrollView" hidden></div>
+ <article class="reading" id="readView" hidden></article>
 </main>
-
-<footer>
-  نموذج عينة لاعتماد الأسلوب قبل تعميمه على الكتاب كاملًا – النص في وضع القراءة منسوخ حرفيًا من صفحات الكتاب
-</footer>
-
+<div class="nav"><button class="b" id="prev">→ السابق</button><b id="label"></b><button class="b" id="next">التالي ←</button>
+<form id="goto"><input id="num" inputmode="numeric" size="11" placeholder="رقم الصفحة" aria-label="رقم الصفحة المطبوع"></form></div>
+<footer>إعداد: صبري محمد حمد</footer>
+<dialog id="dlg"><form method="dialog"><button class="b">إغلاق</button></form><h3 id="dt"></h3><div id="dc"></div></dialog>
 <div id="toast" role="status"></div>
-
 <script>
 "use strict";
 const PAGES = [
@@ -1700,201 +1674,156 @@ const PAGES = [
   "text": "العلوم\nالصف الثامن- الجزء الثاني\nالمحتويات\nالجزء الأول\nالفصل ١ طبيعة المادة\nالفصل ٢ جهازا الدوران والمناعة\nالفصل ٣ أجهزة الهضم والتنفس والإخراج\nالفصل ٤ استكشاف الفضاء\nالفصل ٥ المادة\nالجزء الثاني\nالفصل ٦ الموجات والصوت والضوء\nالفصل ٧ أجهزة الدعامة والحركة والاستجابة\nالفصل ٨ التنظيم والتكاثر\nالفصل ٩ الغلاف الجوي وتلوث الأرض\nالفصل ١٠ الحركة والتسارع\nالتعليم\nمستقبل البحرين\nالعلوم\nالصف الثامن - الجزء الثاني\nالطبعة الثالثة ١٤٤٢هـ / ٢٠٢٠م\n8\nمملكة البحرين\nوزارة التربية والتعليم\nKINGDOM OF BAHRAIN\nMinistry of Education\nالعلوم\nالصف الثامن - الجزء الثاني\nH3O+\n2030\nالبحرين\nBAHRAIN"
  }
 ];
+const $=id=>document.getElementById(id),N=PAGES.length,icon=i=>`<svg><use href="#${i}"/></svg>`;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('sci8-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('sci8-'+k,JSON.stringify(v))}catch{}}};
+let cur=0,mode=store.get('mode',innerWidth>800?'spread':'one'),zoom=1,sound=store.get('sound',true),marks=store.get('marks',[]),busy=false,query='',ratio=.75;
+const flipMode=()=>mode==='one'||mode==='spread';
+const name=i=>PAGES[i].printed?'صفحة '+PAGES[i].printed:PAGES[i].title;
+const toast=t=>{const e=$('toast');e.textContent=t;e.animate([{opacity:1},{opacity:1,offset:.8},{opacity:0}],1800)};
+function btn(id,i,label,fn){const b=document.createElement('button');b.className='b';b.id=id;b.title=label;b.setAttribute('aria-label',label);b.innerHTML=icon(i)+`<span>${label}</span>`;b.onclick=fn;$('bar').append(b);return b}
+const sep=()=>$('bar').insertAdjacentHTML('beforeend','<i class="sep"></i>');
+for(const[m,i,l]of[['one','one','صفحة'],['spread','two','كتاب مفتوح'],['scroll','scroll','تمرير PDF'],['read','text','نص للنسخ']])btn('m-'+m,i,l,()=>setMode(m));
+sep();btn('toc','list','الفهرس',showToc);btn('thumbs','grid','المصغرات',showThumbs);btn('bm','mark','حفظ علامة',toggleMark);btn('bms','mark','علاماتي',()=>list('علاماتي',marks));
+sep();btn('zo','minus','تصغير',()=>setZoom(-.2));btn('zi','plus','تكبير',()=>setZoom(.2));btn('fs','full','ملء الشاشة',()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.());
+btn('snd','sound','الصوت',()=>{sound=!sound;store.set('sound',sound);ui();flipSound()});btn('dk','moon','ليلي',()=>store.set('dark',document.documentElement.classList.toggle('dark')));
+btn('cp','copy','نسخ النص',()=>navigator.clipboard.writeText(PAGES[cur].text).then(()=>toast('تم نسخ نص الصفحة'),()=>toast('تعذّر النسخ')));
+btn('ln','link','رابط الصفحة',()=>navigator.clipboard.writeText(location.href.split('#')[0]+'#p='+(cur+1)).then(()=>toast('تم نسخ الرابط'),()=>toast('تعذّر النسخ')));
+$('bar').insertAdjacentHTML('beforeend','<form id="sf"><input id="q" type="search" placeholder="ابحث في الكتاب ثم Enter" aria-label="بحث"></form>');
 
-let current = 0;
-let mode = "book";
-let highlightQuery = "";
+/* paper sound, synthesised */
+let ac;
+function flipSound(){if(!sound)return;try{ac??=new AudioContext();ac.resume();const n=ac.sampleRate*.45|0,buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);
+for(let i=0;i<n;i++){const t=i/n;d[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*t),2)*(.55+.45*Math.random())*(t>.82?1.8:1)}
+const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=buf;f.type='bandpass';f.Q.value=.7;f.frequency.setValueAtTime(1500,ac.currentTime);f.frequency.exponentialRampToValueAtTime(4200,ac.currentTime+.4);g.gain.value=.5;s.connect(f).connect(g).connect(ac.destination);s.start()}catch{}}
 
-const $ = id => document.getElementById(id);
-const els = {
-  title: $("pageTitle"), meta: $("pageMeta"), img: $("pageImg"),
-  bookView: $("bookView"), readView: $("readView"), imgWrap: $("imgWrap"),
-  prev: $("prevBtn"), next: $("nextBtn"), label: $("pageLabel"),
-  modeBook: $("modeBook"), modeRead: $("modeRead"), dots: $("dotsNav"),
-  toast: $("toast"), results: $("results"),
-  resultsTitle: $("resultsTitle"), resultsList: $("resultsList")
-};
+/* spreads (right-to-left book): cover alone on the left, then [odd = right, even = left] */
+const spread=i=>i===0?[null,0]:(r=>[r,r+1<N?r+1:null])(i%2?i:i-1);
+const sides=i=>mode==='spread'?spread(i):[i,null];
+function fill(el,i){el.classList.toggle('empty',i===null);const im=el.querySelector('img');if(i!==null){im.src=PAGES[i].img;im.alt=PAGES[i].alt}}
+function paint(){const[r,l]=sides(cur);fill($('slotR'),r);fill($('slotL'),l);$('slotL').hidden=mode!=='spread';
+ for(const k of[cur-2,cur-1,cur+1,cur+2,cur+3])if(PAGES[k])new Image().src=PAGES[k].img}
+function size(){const n=mode==='spread'?2:1,fit=Math.max(360,innerHeight-230)*ratio*n;$('book').style.width=Math.min($('stage').clientWidth-16,fit)*zoom+'px';
+ $('scrollView').style.width=Math.min($('stage').clientWidth-16,820)*zoom+'px'}
+function setZoom(d){zoom=Math.min(2.6,Math.max(.6,zoom+d));size()}
+function go(i,animate=true){
+ i=Math.max(0,Math.min(N-1,i));if(mode==='spread')i=spread(i)[0]??0;
+ if(busy||i===cur&&animate)return;
+ const old=cur,fwd=i>old;cur=i;
+ if(mode==='scroll'){$('scrollView').children[i].scrollIntoView();ui();return}
+ if(mode==='read'){read();ui();return}
+ if(!animate||matchMedia('(prefers-reduced-motion:reduce)').matches){paint();ui();return}
+ const[or,ol]=sides(old),[nr,nl]=sides(i),two=mode==='spread',leaf=document.createElement('div');
+ const face=(p,c)=>`<div class="face ${c}">${p===null?'':`<img src="${PAGES[p].img}" alt="">`}</div>`;
+ leaf.className='leaf';leaf.style.width=two?'50%':'100%';let frames;
+ if(two){leaf.style.left=fwd?'0':'50%';leaf.style.transformOrigin=fwd?'right':'left';
+  leaf.innerHTML=face(fwd?ol:or,'')+face(fwd?nr:nl,'back');fill($(fwd?'slotL':'slotR'),fwd?nl:nr);
+  frames=[{transform:'rotateY(0)'},{transform:`rotateY(${fwd?180:-180}deg)`}]}
+ else{leaf.style.left='0';leaf.style.transformOrigin='right';leaf.innerHTML=face(fwd?or:nr,'');if(fwd)fill($('slotR'),nr);
+  frames=[{transform:'rotateY(0)'},{transform:'rotateY(100deg)'}];if(!fwd)frames.reverse()}
+ $('book').append(leaf);busy=true;flipSound();ui();
+ leaf.animate(frames,{duration:650,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>{paint();leaf.remove();busy=false}}
+const step=d=>{if(mode!=='spread')return go(cur+d);const r=spread(cur)[0]??-1;go(d>0?r+2:r-2)};
+function read(){const p=PAGES[cur],a=$('readView');a.innerHTML=p.html||'<p>لا يوجد نص في هذه الصفحة.</p>';if(query)highlight(a)}
+function ui(){const[r,l]=sides(cur);$('label').textContent=(mode==='spread'&&r!==null&&l!==null?name(r)+' و '+name(l):name(cur))+` (${cur+1} من ${N})`;
+ $('prog').style.width=(cur+1)/N*100+'%';for(const m of['one','spread','scroll','read'])$('m-'+m).classList.toggle('on',m===mode);
+ $('snd').classList.toggle('on',sound);$('bm').classList.toggle('on',marks.includes(cur));store.set('last',cur)}
+function setMode(m){if(busy)return;if(m!=='one'&&m!=='spread'&&document.body.classList.contains('inking'))inking(false);mode=m;store.set('mode',m);$('book').hidden=!flipMode();$('book').className=m;$('scrollView').hidden=m!=='scroll';$('readView').hidden=m!=='read';
+ if(m==='spread')cur=spread(cur)[0]??0;size();
+ if(m==='scroll'){const v=$('scrollView');if(!v.children.length)v.innerHTML=PAGES.map(p=>`<img loading="lazy" src="${p.img}" alt="${p.alt.replace(/"/g,'')}">`).join('');v.children[cur].scrollIntoView()}
+ else if(m==='read')read();else paint();ui()}
+addEventListener('scroll',()=>{if(mode!=='scroll')return;const c=[...$('scrollView').children].findIndex(e=>e.getBoundingClientRect().bottom>innerHeight/2);if(c>=0&&c!==cur){cur=c;ui()}},{passive:true});
+function open(title,html){$('dt').textContent=title;$('dc').innerHTML=html;$('dlg').showModal()}
+function list(title,ids,extra){open(title,ids.map(i=>`<button class="b row" data-i="${i}">${PAGES[i].title} – ${name(i)}${extra?'<br><small>'+extra[i]+'</small>':''}</button>`).join('')||'<p>لا يوجد شيء هنا بعد.</p>')}
+function showToc(){list('الفهرس',PAGES.map((p,i)=>i).filter(i=>!i||PAGES[i].title!==PAGES[i-1].title))}
+function showThumbs(){open('كل الصفحات','<div class="grid">'+PAGES.map((p,i)=>`<button data-i="${i}" class="${i===cur?'cur':''}"><img loading="lazy" src="${p.img}" alt="">${name(i)}</button>`).join('')+'</div>')}
+$('dc').onclick=e=>{const b=e.target.closest('[data-i]');if(b){$('dlg').close();go(+b.dataset.i,false)}};
+function toggleMark(){marks=marks.includes(cur)?marks.filter(i=>i!==cur):[...marks,cur].sort((a,b)=>a-b);store.set('marks',marks);toast(marks.includes(cur)?'تم حفظ العلامة':'تم حذف العلامة');ui()}
+function norm(s){let out='',map=[];for(let i=0;i<s.length;i++){let c=s[i];if(/[\u064B-\u0652\u0670\u0640]/.test(c))continue;
+ const d='٠١٢٣٤٥٦٧٨٩'.indexOf(c);c=d>=0?String(d):'إأآٱ'.includes(c)?'ا':c==='ة'?'ه':c==='ى'||c==='ئ'?'ي':c==='ؤ'?'و':c.toLowerCase();out+=c;map.push(i)}return{out,map}}
+function highlight(root){const q=norm(query).out,w=document.createTreeWalker(root,4),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+ for(const n of nodes){const{out,map}=norm(n.nodeValue),f=document.createDocumentFragment();let k=out.indexOf(q),pos=0;if(k<0)continue;
+  while(k>=0){const a=map[k],b=map[k+q.length-1]+1,m=document.createElement('mark');m.textContent=n.nodeValue.slice(a,b);f.append(n.nodeValue.slice(pos,a),m);pos=b;k=out.indexOf(q,k+q.length)}
+  f.append(n.nodeValue.slice(pos));n.replaceWith(f)}}
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+$('sf').onsubmit=e=>{e.preventDefault();query=$('q').value.trim();const q=norm(query).out;if(!q)return;const hits=[],snip={};
+ PAGES.forEach((p,i)=>{const{out,map}=norm(p.text),k=out.indexOf(q);if(k<0)return;hits.push(i);snip[i]=esc(p.text.slice(Math.max(0,map[k]-40),map[k]+60))});
+ list(`نتائج «${query}»: ${hits.length} صفحة`,hits,snip)};
+$('goto').onsubmit=e=>{e.preventDefault();const v=norm($('num').value.trim()).out,i=PAGES.findIndex(p=>p.printed&&norm(p.printed).out===v);i<0?toast('لا توجد صفحة بهذا الرقم'):go(i,false)};
+$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
+$('book').onclick=e=>{const b=$('book').getBoundingClientRect();step(e.clientX<b.left+b.width/2?1:-1)};
+addEventListener('keydown',e=>{if($('dlg').open||e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft')step(1);if(e.key==='ArrowRight')step(-1)});
+let wt=0;$('stage').addEventListener('wheel',e=>{if(!flipMode()||zoom>1||e.ctrlKey||Math.abs(e.deltaY)<10)return;e.preventDefault();if(Date.now()-wt>750){wt=Date.now();step(e.deltaY>0?1:-1)}},{passive:false});
+let sx=null;$('stage').addEventListener('touchstart',e=>sx=e.touches.length===1?e.touches[0].clientX:null,{passive:true});
+$('stage').addEventListener('touchend',e=>{if(sx===null||document.body.classList.contains('inking')||!flipMode()||zoom>1)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)step(d>0?1:-1)});
+function tick(){const n=new Date(),f=(l,o)=>new Intl.DateTimeFormat(l,o).format(n);$('time').textContent=f('ar-BH',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+ $('date').textContent=f('ar-BH-u-ca-gregory',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' | '+f('ar-BH-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'})}
+tick();setInterval(tick,1000);
+if(store.get('dark',false))document.documentElement.classList.add('dark');
+const hash=+(location.hash.match(/p=(\d+)/)||[])[1];cur=Math.max(0,Math.min(N-1,hash?hash-1:store.get('last',0)));
+const probe=new Image();probe.onload=()=>{ratio=probe.naturalWidth/probe.naturalHeight;document.documentElement.style.setProperty('--r',ratio);size()};probe.src=PAGES[Math.min(7,N-1)].img;
+document.documentElement.style.setProperty('--r',ratio);setMode(mode);addEventListener('resize',size);
+/* ---------- lesson quizzes: first option is the correct one ---------- */
+const QZ=[
+[14,20,'٦-١ الموجات',[['ماذا تنقل الموجات من مكان إلى آخر؟','الطاقة','المادة','الكتلة'],['في الموجة المستعرضة تتحرك دقائق المادة:','عموديًّا على اتجاه انتشار الموجة','في اتجاه انتشار الموجة','في دوائر مغلقة'],['سرعة الموجة تساوي:','الطول الموجي × التردد','الطول الموجي + التردد','التردد ÷ الطول الموجي']]],
+[21,32,'٦-٢ موجات الصوت والضوء',[['موجات الصوت موجات:','طولية','مستعرضة','كهرومغناطيسية'],['وحدة قياس مستوى شدة الصوت:','الديسيبل','الهيرتز','المتر'],['أي الموجات تنتقل في الفراغ؟','موجات الضوء','موجات الصوت','موجات الماء']]],
+[44,52,'٧-١ الجلد والعضلات',[['أي طبقة من الجلد تنتج الميلانين؟','البشرة','الأدمة','الطبقة الدهنية'],['ما الفيتامين الذي يساعد الجلد على إنتاجه؟','فيتامين د','فيتامين ج','فيتامين أ'],['العضلات التي تحرك العظام هي:','الهيكلية الإرادية','الملساء','القلبية']]],
+[53,61,'٧-٢ الجهاز الهيكلي والعصبي',[['الوحدة الأساسية في الجهاز العصبي:','الخلية العصبية','الدماغ','الحبل الشوكي'],['يتكون الجهاز العصبي المركزي من:','الدماغ والحبل الشوكي','الأعصاب الدماغية والشوكية','الدماغ والعضلات'],['رد الفعل المنعكس استجابة:','لاإرادية تلقائية','إرادية مقصودة','متأخرة بعد التفكير']]],
+[74,83,'٨-١ الغدد الصماء والتكاثر',[['أين تفرز الغدد الصماء هرموناتها؟','في مجرى الدم مباشرة','في قنوات خاصة','في المعدة'],['أين تنتج الحيوانات المنوية؟','في الخصيتين','في المبايض','في الرحم'],['أين يتطور الجنين؟','في الرحم','في المبيض','في المعدة']]],
+[84,92,'٨-٢ مراحل حياة الإنسان',[['ماذا تسمى البويضة المخصبة؟','الزيجوت','الهرمون','المشيمة'],['تمتد الطفولة المبكرة من الولادة إلى عمر:','١٨ شهرًا','٦ سنوات','١٢ سنة'],['تبدأ المراهقة عندما يصبح الشخص:','قادرًا على الإنجاب','قادرًا على المشي','قادرًا على القراءة']]],
+[106,116,'٩-١ الغلاف الجوي والطقس',[['أقرب طبقات الغلاف الجوي إلى سطح الأرض:','التروبوسفير','الستراتوسفير','الثيرموسفير'],['تنتقل الرياح من:','الضغط المرتفع إلى المنخفض','الضغط المنخفض إلى المرتفع','الأبرد دائمًا إلى الأعلى'],['يحدث الهطل عندما:','تثقل قطيرات الماء فلا يحملها الهواء','يتبخر الماء من البحار','ينعدم بخار الماء']]],
+[117,123,'٩-٢ التلوث',[['ينتج معظم تلوث الهواء من:','احتراق الوقود الأحفوري','دورة الماء','عملية البناء الضوئي'],['أي مما يأتي يلوث الماء؟','تسرب النفط','التكاثف','أشعة الشمس'],['تتلوث التربة بسبب:','المخلفات الصلبة والخطرة','الرياح الخفيفة','الأمطار النقية']]],
+[136,141,'١٠-١ الحركة',[['يكون الجسم في حالة حركة إذا:','تغيّر موضعه','تغيّر لونه','بقي في مكانه'],['السرعة تساوي:','المسافة ÷ الزمن','الزمن ÷ المسافة','المسافة × الزمن'],['السرعة المتجهة تتضمن:','السرعة والاتجاه','المسافة فقط','الزمن فقط']]],
+[142,147,'١٠-٢ التسارع',[['التسارع هو مقياس التغير في:','متجه السرعة','الكتلة','المسافة فقط'],['سيارة زادت سرعتها من ٠ إلى ٢٠ م/ث خلال ٤ ثوانٍ، تسارعها:','٥ م/ث²','٨٠ م/ث²','١٦ م/ث²'],['جسم يدور بسرعة ثابتة المقدار:','يتسارع لأن اتجاهه يتغير','لا يتسارع','يتوقف']]]];
+const best=store.get('best',{});
+const lessonAt=i=>QZ.find(z=>i>=z[0]&&i<=z[1]);
+function quizMenu(){open('اختبارات الدروس',QZ.map((z,k)=>`<button class="b row" data-z="${k}">الدرس ${z[2]}${best[k]!=null?' – أفضل نتيجة: '+best[k]+' من '+z[3].length:''}</button>`).join(''));
+ $('dc').querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>quiz(+b.dataset.z))}
+function quiz(k){const z=QZ[k];let done=0,score=0;const h=z[3].map(q=>`<div class="q"><p><b>${q[0]}</b></p>${q.slice(1).map((a,j)=>[Math.random(),a,j]).sort((a,b)=>a[0]-b[0]).map(o=>`<button class="b row" data-a="${o[2]}">${o[1]}</button>`).join('')}</div>`).join('')+'<h3 id="res" role="status"></h3>';
+ if($('dlg').open){$('dt').textContent='اختبار الدرس '+z[2];$('dc').innerHTML=h}else open('اختبار الدرس '+z[2],h);
+ $('dc').querySelectorAll('.q').forEach(q=>q.onclick=e=>{const b=e.target.closest('[data-a]');if(!b||q.dataset.done)return;q.dataset.done=1;done++;
+  q.querySelector('[data-a="0"]').classList.add('ok');if(b.dataset.a==='0')score++;else b.classList.add('no');
+  if(done===z[3].length){best[k]=Math.max(score,best[k]||0);store.set('best',best);$('res').textContent=`نتيجتك: ${score} من ${done}`;
+   const r=document.createElement('button');r.className='b';r.textContent='أعد الاختبار';r.onclick=()=>quiz(k);$('res').append(' ',r)}})}
+document.body.insertAdjacentHTML('beforeend','<button class="b" id="ask" hidden>اختبر نفسك في هذا الدرس</button>');
+$('ask').onclick=()=>quiz(QZ.indexOf(lessonAt(cur)));
 
-function pageName(p){ return p.printed ? `صفحة الكتاب ${p.printed}` : "الغلاف"; }
-function toast(msg){
-  els.toast.textContent = msg;
-  els.toast.classList.add("show");
-  clearTimeout(toast._t);
-  toast._t = setTimeout(()=>els.toast.classList.remove("show"), 2600);
-}
-function normalizeWithMap(s){
-  let out = "", map = [];
-  const digits = "٠١٢٣٤٥٦٧٨٩";
-  for(let i=0;i<s.length;i++){
-    let c = s[i];
-    if(/[\u064B-\u0652\u0670\u0640]/.test(c)) continue;
-    if("إأآٱ".includes(c)) c = "ا";
-    else if(c === "ة") c = "ه";
-    else if(c === "ى") c = "ي";
-    else if(c === "ؤ") c = "و";
-    else if(c === "ئ") c = "ي";
-    else if(digits.includes(c)) c = String(digits.indexOf(c));
-    else c = c.toLowerCase();
-    out += c; map.push(i);
-  }
-  return {norm: out, map};
-}
-function normalize(s){ return normalizeWithMap(s).norm; }
+/* ---------- pen and highlighter (saved per page) ---------- */
+const ink=store.get('ink',{}),W=1000;let tool='pen';
+document.body.insertAdjacentHTML('beforeend',`<div class="float" id="pens" hidden><button class="b" data-t="pen">قلم</button><button class="b" data-t="hi">تظليل</button><button class="b" data-t="er">ممحاة</button><input type="color" id="col" value="#e02424" aria-label="اللون"><button class="b" id="undo">تراجع</button><button class="b" id="clr">مسح الصفحة</button><button class="b" id="done">إنهاء</button></div>`);
+function render2(c,i){const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);for(const s of ink[i]||[]){x.globalCompositeOperation=s.t==='er'?'destination-out':'source-over';x.globalAlpha=s.t==='hi'?.35:1;x.strokeStyle=s.c;x.lineWidth=s.t==='pen'?4:s.t==='hi'?26:36;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(...s.p[0]);for(const p of s.p)x.lineTo(...p);x.stroke()}}
+const layers=['slotL','slotR'].map(id=>{const c=document.createElement('canvas');c.width=W;$(id).append(c);let s=null;
+ const pos=e=>{const r=c.getBoundingClientRect();return[Math.round((e.clientX-r.left)*W/r.width),Math.round((e.clientY-r.top)*c.height/r.height)]};
+ c.onclick=e=>{if(tool&&document.body.classList.contains('inking'))e.stopPropagation()};
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);s={t:tool,c:$('col').value,p:[pos(e)]};(ink[c.dataset.i]??=[]).push(s);render2(c,c.dataset.i)};
+ c.onpointermove=e=>{if(s){s.p.push(pos(e));render2(c,c.dataset.i)}};
+ c.onpointerup=c.onpointercancel=()=>{if(s){s=null;c.last=true;layers.forEach(l=>l.last=l===c);store.set('ink',ink)}};return c});
+function drawInk(){const[r,l]=sides(cur);[l,r].forEach((i,n)=>{const c=layers[n];c.height=Math.round(W/ratio);c.dataset.i=i;if(i!==null)render2(c,i)})}
+const basePaint=paint;paint=()=>{basePaint();drawInk()};
+const pick=t=>{tool=t;document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t))};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>pick(b.dataset.t));
+function inking(on){document.body.classList.toggle('inking',on);$('pens').hidden=!on;$('pen').classList.toggle('on',on);if(on){if(!flipMode())setMode(innerWidth>800?'spread':'one');pick('pen');drawInk()}}
+$('undo').onclick=()=>{const c=layers.find(l=>l.last)||layers[1];ink[c.dataset.i]?.pop();render2(c,c.dataset.i);store.set('ink',ink)};
+$('clr').onclick=()=>{for(const c of layers){delete ink[c.dataset.i];render2(c,c.dataset.i)}store.set('ink',ink)};
+$('done').onclick=()=>inking(false);
 
-function render(){
-  const p = PAGES[current];
-  els.title.textContent = p.title;
-  els.meta.textContent = p.printed
-    ? `رقم الصفحة المطبوع في الكتاب: ${p.printed}`
-    : "غلاف الكتاب – بلا رقم مطبوع";
-  els.label.textContent = `${pageName(p)}  (${current+1} من ${PAGES.length} في العينة)`;
-  els.img.src = p.img;
-  els.img.alt = p.alt;
-  els.imgWrap.classList.remove("zoomed");
-  els.readView.innerHTML = p.html;
-  els.bookView.hidden = mode !== "book";
-  els.readView.hidden = mode !== "read";
-  els.modeBook.classList.toggle("active", mode === "book");
-  els.modeRead.classList.toggle("active", mode === "read");
-  els.prev.disabled = current === 0;
-  els.next.disabled = current === PAGES.length - 1;
-  [...els.dots.children].forEach((d,i)=>d.classList.toggle("active", i===current));
-  if(mode === "read" && highlightQuery) highlightInArticle(highlightQuery);
-  document.title = `${p.title} – العلوم – الصف الثامن – الجزء الثاني`;
-}
-function go(i){
-  current = Math.max(0, Math.min(PAGES.length-1, i));
-  render();
-  window.scrollTo({top:0, behavior:"smooth"});
-}
-function setMode(m){ mode = m; render(); }
+/* ---------- read aloud ---------- */
+let talking=false,run=0;const tts=window.speechSynthesis;
+function stopTalk(){run++;talking=false;tts?.cancel();$('say').classList.remove('on');$('player').hidden=true}
+document.body.insertAdjacentHTML('beforeend',`<div class="float" id="player" hidden><button class="b" id="stop">إيقاف القراءة</button><label>السرعة <select id="rate"><option value=".7">بطيئة</option><option value=".95" selected>عادية</option><option value="1.2">سريعة</option></select></label><label><input type="checkbox" id="auto"> تابع للصفحة التالية</label></div>`);
+function speak(){if(!tts)return toast('المتصفح لا يدعم القراءة الصوتية');
+ const vs=tts.getVoices(),voice=vs.find(v=>v.lang.startsWith('ar'));if(vs.length&&!voice)return toast('لا يوجد صوت عربي على هذا الجهاز؛ أضفه من إعدادات اللغة');
+ const[r,l]=sides(cur),text=(mode==='spread'?[r,l]:[cur]).filter(i=>i!==null).map(i=>PAGES[i].text).join('\n'),parts=text.match(/[^.؟!\n]{1,180}[.؟!]?/g)?.filter(t=>t.trim())||[];
+ if(!parts.length)return toast('لا يوجد نص للقراءة في هذه الصفحة');
+ tts.cancel();const me=++run;talking=true;inking(false);$('say').classList.add('on');$('player').hidden=false;
+ parts.forEach((t,n)=>{const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';if(voice)u.voice=voice;u.rate=+$('rate').value;
+  if(n===parts.length-1)u.onend=()=>{if(me!==run)return;const before=cur;if($('auto').checked){step(1);setTimeout(()=>me===run&&(cur!==before?speak():stopTalk()),900)}else stopTalk()};tts.speak(u)})}
+$('stop').onclick=stopTalk;addEventListener('pagehide',()=>tts?.cancel());
 
-PAGES.forEach((p,i)=>{
-  const b = document.createElement("button");
-  b.type = "button";
-  b.title = `${p.title} – ${pageName(p)}`;
-  b.setAttribute("aria-label", b.title);
-  b.addEventListener("click", ()=>go(i));
-  els.dots.appendChild(b);
-});
-
-els.prev.addEventListener("click", ()=>go(current-1));
-els.next.addEventListener("click", ()=>go(current+1));
-$("gotoForm").addEventListener("submit", e=>{
-  e.preventDefault();
-  const toLatinDigits = s => String(s)
-    .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
-    .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
-  const raw = toLatinDigits($("gotoInput").value.trim());
-  const n = parseInt(raw, 10);
-  if(!Number.isFinite(n)){ toast("اكتب رقم الصفحة أولًا"); return; }
-  const idx = PAGES.findIndex(p => p.printed != null && parseInt(toLatinDigits(p.printed), 10) === n);
-  if(idx === -1){
-    toast(`الصفحة ${n} ليست ضمن صفحات العينة (8 و15 و19 والغلاف) – في الكتاب الكامل ستعمل لكل الصفحات`);
-    return;
-  }
-  $("gotoInput").value = "";
-  go(idx);
-});
-els.modeBook.addEventListener("click", ()=>setMode("book"));
-els.modeRead.addEventListener("click", ()=>setMode("read"));
-els.img.addEventListener("click", ()=>els.imgWrap.classList.toggle("zoomed"));
-document.addEventListener("keydown", e=>{
-  if(e.target.tagName === "INPUT") return;
-  if(e.key === "ArrowLeft") go(current+1);
-  if(e.key === "ArrowRight") go(current-1);
-});
-
-$("copyBtn").addEventListener("click", async ()=>{
-  const p = PAGES[current];
-  const header = p.printed ? `— صفحة ${p.printed} من كتاب العلوم، الصف الثامن، الجزء الثاني —\n\n` : "";
-  const text = header + p.text;
-  try{
-    await navigator.clipboard.writeText(text);
-    toast("تم نسخ نص الصفحة ✓ الصقه أين تشاء");
-  }catch(_){
-    const ta = document.createElement("textarea");
-    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-    document.body.appendChild(ta); ta.select();
-    let ok = false;
-    try{ ok = document.execCommand("copy"); }catch(__){}
-    ta.remove();
-    toast(ok ? "تم نسخ نص الصفحة ✓" : "تعذّر النسخ التلقائي – حدّد النص في وضع القراءة وانسخه يدويًا");
-  }
-});
-
-function highlightInArticle(query){
-  const q = normalize(query.trim());
-  if(!q) return;
-  const walker = document.createTreeWalker(els.readView, NodeFilter.SHOW_TEXT);
-  const nodes = [];
-  while(walker.nextNode()) nodes.push(walker.currentNode);
-  let first = null;
-  for(const node of nodes){
-    const {norm, map} = normalizeWithMap(node.nodeValue);
-    let idx = norm.indexOf(q);
-    if(idx === -1) continue;
-    const frag = document.createDocumentFragment();
-    let pos = 0;
-    while(idx !== -1){
-      const start = map[idx];
-      const end = map[idx + q.length - 1] + 1;
-      frag.appendChild(document.createTextNode(node.nodeValue.slice(pos, start)));
-      const mark = document.createElement("mark");
-      mark.textContent = node.nodeValue.slice(start, end);
-      frag.appendChild(mark);
-      if(!first) first = mark;
-      pos = end;
-      idx = norm.indexOf(q, idx + q.length);
-    }
-    frag.appendChild(document.createTextNode(node.nodeValue.slice(pos)));
-    node.parentNode.replaceChild(frag, node);
-  }
-  if(first) first.scrollIntoView({block:"center", behavior:"smooth"});
-}
-
-$("searchForm").addEventListener("submit", e=>{
-  e.preventDefault();
-  const query = $("searchInput").value.trim();
-  const q = normalize(query);
-  els.resultsList.innerHTML = "";
-  if(!q){ els.results.style.display = "none"; highlightQuery = ""; render(); return; }
-  highlightQuery = query;
-  let total = 0;
-  PAGES.forEach((p, pi)=>{
-    const {norm, map} = normalizeWithMap(p.text);
-    let idx = norm.indexOf(q), count = 0, firstIdx = -1;
-    while(idx !== -1){
-      if(firstIdx === -1) firstIdx = idx;
-      count++; idx = norm.indexOf(q, idx + q.length);
-    }
-    if(!count) return;
-    total += count;
-    const start = map[firstIdx], end = map[firstIdx + q.length - 1] + 1;
-    const from = Math.max(0, start - 45), to = Math.min(p.text.length, end + 45);
-    const snippet =
-      (from > 0 ? "…" : "") +
-      escapeHtml(p.text.slice(from, start)) +
-      "<mark>" + escapeHtml(p.text.slice(start, end)) + "</mark>" +
-      escapeHtml(p.text.slice(end, to)) +
-      (to < p.text.length ? "…" : "");
-    const btn = document.createElement("button");
-    btn.type = "button"; btn.className = "result";
-    btn.innerHTML = `<span class="where">${pageName(p)} – ${p.title} (${count} ${count===1?"مرة":"مرات"})</span><br>${snippet}`;
-    btn.addEventListener("click", ()=>{ mode = "read"; go(pi); });
-    els.resultsList.appendChild(btn);
-  });
-  els.resultsTitle.textContent = total
-    ? `نتائج البحث عن «${query}»: ${total} ${total===1?"نتيجة":"نتائج"} في صفحات العينة – انقر نتيجة للانتقال إلى صفحتها`
-    : `لا توجد نتائج عن «${query}» في صفحات العينة الأربع`;
-  els.results.style.display = "block";
-  els.results.scrollIntoView({behavior:"smooth", block:"nearest"});
-});
-function escapeHtml(s){
-  return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-render();
+sep();btn('qz','list','الاختبارات',quizMenu);btn('pen','copy','القلم',()=>{stopTalk();inking(!document.body.classList.contains('inking'))});btn('say','sound','قراءة صوتية',()=>talking?stopTalk():speak());
+$('qz').querySelector('use').setAttribute('href','#quiz');$('pen').querySelector('use').setAttribute('href','#pencil');$('say').querySelector('use').setAttribute('href','#speak');
+document.querySelector('svg[hidden]').insertAdjacentHTML('beforeend','<symbol id="quiz" viewBox="0 0 24 24"><path d="M9 11l3 3 9-9M20 13v7H4V4h11"/></symbol><symbol id="pencil" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></symbol><symbol id="speak" viewBox="0 0 24 24"><path d="M5 4h14v12H10l-5 4zM9 8v4M12 7v6M15 9v2"/></symbol>');
+const baseUi=ui;ui=()=>{baseUi();$('ask').hidden=!lessonAt(cur)||lessonAt(cur)[1]!==cur&&!(mode==='spread'&&sides(cur)[1]===lessonAt(cur)[1])};
+if(flipMode())paint();ui();
 </script>
 </body>
 </html>
