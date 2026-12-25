@@ -1839,6 +1839,52 @@ btn('kf','grid','الكفايات',comps);btn('df','text','التعريفات',d
 flipSound=()=>{if(!sound)return;try{ac??=new AudioContext();ac.resume();const n=ac.sampleRate*.6|0,buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);let y=0;
  for(let i=0;i<n;i++){const t=i/n;y=.55*y+.45*(Math.random()*2-1);d[i]=y*Math.pow(Math.sin(Math.PI*Math.pow(t,.8)),3)}
  const s=ac.createBufferSource(),hp=ac.createBiquadFilter(),lp=ac.createBiquadFilter(),g=ac.createGain(),T=ac.currentTime;s.buffer=buf;hp.type='highpass';hp.frequency.value=700;lp.type='lowpass';lp.Q.value=.4;lp.frequency.setValueAtTime(1800,T);lp.frequency.linearRampToValueAtTime(3600,T+.35);lp.frequency.linearRampToValueAtTime(1500,T+.6);g.gain.value=.22;s.connect(hp).connect(lp).connect(g).connect(ac.destination);s.start()}catch{}};
+/* ---------- 3D ear (textbook figure 16) ---------- */
+const EAR=[['صيوان الأذن','الأذن الخارجيّة: يجمّع الصوت ويوجّهه إلى القناة السمعيّة.',[-4,1.9,0]],['القناة السمعيّة','الأذن الخارجيّة: تنقل موجات الصوت إلى طبلة الأذن.',[-2.4,.3,0]],['طبلة الأذن','الأذن الوسطى: تهتز عندما تصلها موجات الصوت.',[-1.2,-.6,0]],['المطرقة','أولى العُظيمات الثلاث: تستقبل اهتزاز الطبلة وتضخّمه.',[-.95,.8,0]],['السندان','ينقل الاهتزاز من المطرقة إلى الركاب.',[-.55,1.05,0]],['الركاب','ينقل الاهتزازات إلى القوقعة.',[-.05,.2,0]],['القوقعة','الأذن الداخليّة: مملوءة بسائل وفيها خلايا ذات أهداب تولّد الإشارات.',[1.05,-.9,0]],['القنوات الهلاليّة الثلاث','الأذن الداخليّة: لها دور في توازن الجسم.',[.6,1.8,0]],['العصب السمعيّ','ينقل الإشارات العصبيّة إلى الدماغ.',[2.9,-1,0]]];
+function buildEar(T){const groups=[],V=(x,y,z=0)=>new T.Vector3(x,y,z);
+ const add=(k,geo,color,x=0,y=0,z=0,op=1)=>{const m=new T.Mesh(geo,new T.MeshStandardMaterial({color,roughness:.55,transparent:op<1,opacity:op,side:T.DoubleSide}));m.position.set(x,y,z);m.userData={k,op};groups.push(m);return m};
+ const tube=(k,pts,r,c,op)=>add(k,new T.TubeGeometry(new T.CatmullRomCurve3(pts),120,r,16),c,0,0,0,op);
+ add(0,new T.TorusGeometry(1.35,.32,16,60,Math.PI*1.65),0xe8a98a,-4,0).rotation.z=.6;add(0,new T.TorusGeometry(.75,.17,12,48,Math.PI*1.4),0xdf9579,-3.95,.05).rotation.z=.8;
+ add(0,new T.SphereGeometry(1.35,32,24),0xf1bda0,-4,0,-.25).scale.set(1,1.05,.15);add(0,new T.SphereGeometry(.42,24,16),0xe8a98a,-4,-1.5);
+ for(const s of[0,.5])groups[s?1:0].scale.y=1.3;
+ tube(1,[V(-3.7,-.2),V(-2.8,-.05),V(-2,.1),V(-1.25,0)],.42,0xeeb295,.55);
+ add(2,new T.CylinderGeometry(.58,.58,.06,40),0xf4e3c1,-1.15,0,0,.85).rotation.z=Math.PI/2-.25;
+ tube(3,[V(-1.08,-.1),V(-1,.35),V(-.85,.7)],.08,0xfff3d6);add(3,new T.SphereGeometry(.18,20,16),0xfff3d6,-.83,.75);
+ add(4,new T.SphereGeometry(.2,20,16),0xf2d58a,-.55,.72);tube(4,[V(-.55,.72),V(-.38,.5),V(-.34,.22)],.08,0xf2d58a);
+ add(5,new T.TorusGeometry(.19,.055,10,24),0xffb347,-.1,.2).rotation.x=.3;tube(5,[V(-.34,.22),V(-.26,.2)],.055,0xffb347);
+ const sp=[];for(let i=0;i<=140;i++){const a=i/140*Math.PI*5,r=.9-i/140*.75;sp.push(V(1.05+Math.cos(a+2.6)*r,-.3+Math.sin(a+2.6)*r,i/140*.5))}
+ tube(6,sp,.17,0x8e6cc9);tube(6,[V(.05,.2),V(.4,.15),sp[0]],.17,0x8e6cc9);
+ for(const[rx,ry,x,y]of[[0,0,.35,1.05],[0,Math.PI/2,.75,.95],[Math.PI/2,0,.85,.6]])add(7,new T.TorusGeometry(.56,.09,12,40),0x3fa7a0,x,y).rotation.set(rx,ry,0);
+ tube(8,[V(1.1,-.3,.4),V(1.9,-.55,.2),V(2.6,-.9),V(3.5,-1.05)],.15,0xf5c518);return groups}
+document.head.insertAdjacentHTML('beforeend','<style>#e3d{position:fixed;inset:0;z-index:80;background:radial-gradient(#17404a,#07181d);color:#fff;display:flex;flex-direction:column}#e3d .e3b{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:8px}#e3d .b{background:#14333b;color:#fff;border-color:#35606b}#e3d .b.on{background:#f2a124;color:#000}#e3v{flex:1;position:relative;overflow:hidden;touch-action:none;min-height:0}#e3v canvas{display:block}#e3v span{position:absolute;translate:-50% -100%;background:#000b;border-radius:6px;padding:0 7px;font-size:.8rem;pointer-events:none;white-space:nowrap}#e3i{text-align:center;padding:0 10px;margin:4px;min-height:1.8em}#open3d{position:fixed;bottom:14px;left:14px;z-index:25;background:#0d6674;color:#fff}</style>');
+let T3;const load3=()=>T3??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=()=>ok(window.THREE);s.onerror=()=>{T3=null;no()};document.head.append(s)});
+async function open3d(){let T;try{T=await load3()}catch{return toast('تعذّر تحميل المجسّم؛ تأكد من الإنترنت')}
+ stopTalk();document.body.insertAdjacentHTML('beforeend',`<div id="e3d" role="dialog" aria-label="الأذن ثلاثية الأبعاد"><div class="e3b"><button class="b" data-e="x">إغلاق</button><button class="b" data-e="in">تكبير</button><button class="b" data-e="out">تصغير</button><button class="b" data-e="spin">دوران تلقائي</button><button class="b on" data-e="lab">المسميات</button><button class="b" data-e="path">مسار الصوت</button><button class="b" data-e="all">إعادة الضبط</button></div><div id="e3v"></div><p id="e3i" aria-live="polite">اسحب للدوران، واضغط على أي جزء لمعرفة وظيفته.</p><div class="e3b">${EAR.map((p,i)=>`<button class="b" data-p="${i}">${p[0]}</button>`).join('')}</div></div>`);
+ const box=$('e3d'),v=$('e3v'),ren=new T.WebGLRenderer({antialias:true,alpha:true}),scene=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.1,100),model=new T.Group(),parts=buildEar(T);
+ ren.setPixelRatio(Math.min(2,devicePixelRatio));v.append(ren.domElement);parts.forEach(m=>model.add(m));scene.add(model,new T.HemisphereLight(0xffffff,0x334455,.85));const dl=new T.DirectionalLight(0xffffff,.6);dl.position.set(2,4,6);scene.add(dl);
+ const tags=EAR.map(p=>{const s=document.createElement('span');s.textContent=p[0];v.append(s);return s});
+ let zm=1,spin=false,labels=true,sel=-1,timer=0,alive=true;
+ const select=i=>{sel=i;parts.forEach(m=>{const on=i<0||m.userData.k===i;m.material.opacity=on?m.userData.op:.12;m.material.transparent=!on||m.userData.op<1;m.material.emissive.setHex(i>=0&&on?0x333311:0)});box.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',+b.dataset.p===i));if(i>=0)$('e3i').textContent=EAR[i][0]+': '+EAR[i][1]};
+ const zoomBy=f=>zm=Math.max(.5,Math.min(4,zm*f));
+ const stop=()=>{clearInterval(timer);timer=0};
+ const close=()=>{alive=false;stop();ren.dispose();ren.forceContextLoss();box.remove();removeEventListener('keydown',esc3,true)};
+ const esc3=e=>{e.stopPropagation();if(e.key==='Escape')close()};addEventListener('keydown',esc3,true);
+ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.e;stop();
+  if(b.dataset.p)return select(+b.dataset.p);if(a==='x')close();if(a==='in')zoomBy(1.25);if(a==='out')zoomBy(.8);
+  if(a==='spin')b.classList.toggle('on',spin=!spin);if(a==='lab')b.classList.toggle('on',labels=!labels);
+  if(a==='all'){zm=1;model.rotation.set(0,0,0);select(-1)}
+  if(a==='path'){const order=[0,1,2,3,4,5,6,8];let n=0;select(0);timer=setInterval(()=>{if(++n<order.length)select(order[n]);else stop()},2600)}};
+ const pts=new Map();let moved=0;const ray=new T.Raycaster();
+ v.onpointerdown=e=>{v.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0};
+ v.onpointermove=e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];moved+=Math.abs(dx)+Math.abs(dy);
+  if(pts.size===2){const o=[...pts].find(q=>q[0]!==e.pointerId)[1];zoomBy(Math.hypot(e.clientX-o[0],e.clientY-o[1])/(Math.hypot(p[0]-o[0],p[1]-o[1])||1))}
+  else{model.rotation.y+=dx*.008;model.rotation.x+=dy*.008}pts.set(e.pointerId,[e.clientX,e.clientY])};
+ v.onpointerup=v.onpointercancel=e=>{pts.delete(e.pointerId);if(moved>6||e.type!=='pointerup')return;const r=v.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);const h=ray.intersectObjects(parts)[0];select(h?h.object.userData.k:-1)};
+ v.onwheel=e=>{e.preventDefault();zoomBy(e.deltaY<0?1.1:.9)};
+ const P3=new T.Vector3();(function frame(){if(!alive)return;requestAnimationFrame(frame);const w=v.clientWidth,h=v.clientHeight;if(!w)return;ren.setSize(w,h,false);ren.domElement.style.cssText='width:100%;height:100%';cam.aspect=w/h;cam.position.z=Math.max(9,13/cam.aspect)/zm;cam.updateProjectionMatrix();if(spin)model.rotation.y+=.006;model.updateMatrixWorld();ren.render(scene,cam);
+  tags.forEach((s,i)=>{P3.set(...EAR[i][2]).applyMatrix4(model.matrixWorld).project(cam);s.hidden=!labels||sel>=0&&sel!==i;s.style.left=(P3.x+1)*w/2+'px';s.style.top=(1-P3.y)*h/2+'px'})})()}
+document.body.insertAdjacentHTML('beforeend','<button class="b" id="open3d" hidden>عرض الأذن ثلاثية الأبعاد</button>');$('open3d').onclick=open3d;
+const ui3=ui;ui=()=>{ui3();$('open3d').hidden=!sides(cur).includes(25)&&cur!==25};ui();
 </script>
 </body>
 </html>
